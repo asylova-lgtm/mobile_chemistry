@@ -15,7 +15,6 @@ public class Element {
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "id")
     public int id;
-
     @ColumnInfo(name = "symbol") public String symbol;
     @ColumnInfo(name = "name_ru") public String nameRu;
     @ColumnInfo(name = "name_en") public String nameEn;

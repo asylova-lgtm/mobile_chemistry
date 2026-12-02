@@ -19,6 +19,7 @@ public class Reaction {
     @ColumnInfo(name = "conditions") public String conditions;
     @ColumnInfo(name = "products") public String products;
     @ColumnInfo(name = "description_reaction") public String descriptionReaction;
+    @ColumnInfo(name = "video_path") public String videoPath;
 
     public Reaction() {}
 }

@@ -24,6 +24,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.webkit.WebViewAssetLoader;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
@@ -438,6 +439,8 @@ public class MainActivity extends AppCompatActivity {
         WebView webView = dialogView.findViewById(R.id.webViewModel);
         if (webView != null) webView.setVisibility(View.GONE);
 
+        WebView webViewVideo = dialogView.findViewById(R.id.webViewVideo);
+
         titleView.setText("⚗️ Химическая реакция ⚗️");
 
         if (reaction != null) {
@@ -450,6 +453,27 @@ public class MainActivity extends AppCompatActivity {
                     "\n\n═══════════════════════════\n" +
                     "ОПИСАНИЕ:\n" + reaction.descriptionReaction;
             descriptionView.setText(fullInfo);
+
+            if (reaction.videoPath != null && !reaction.videoPath.isEmpty() && webViewVideo != null) {
+                webViewVideo.setVisibility(View.VISIBLE);
+                String videoFileName = reaction.videoPath + ".mp4";
+
+                final androidx.webkit.WebViewAssetLoader assetLoader = new androidx.webkit.WebViewAssetLoader.Builder()
+                        .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
+                webViewVideo.setWebViewClient(new android.webkit.WebViewClient() {
+                    @Override
+                    public  android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView view, android.webkit.WebResourceRequest request) {
+                        return assetLoader.shouldInterceptRequest(request.getUrl());
+                    }
+                });
+                // HTML для встроенного плеера
+                String videoHtml = "<html><body style='margin:0;padding:0;background-color:black;'>" +
+                        "<video width='100%' height='100%' controls autoplay>" +
+                        "<source src='https://appassets.androidplatform.net/assets/" + videoFileName + "' type='video/mp4'>" +
+                        "</video></body></html>";
+
+                webViewVideo.loadDataWithBaseURL("https://appassets.androidplatform.net/assets/", videoHtml, "text/html", "UTF-8", null);
+            }
         } else {
             typeView.setText(first.nameRu + " + " + second.nameRu);
             timeView.setText("Реакция не зарегистрирована");
@@ -460,7 +484,13 @@ public class MainActivity extends AppCompatActivity {
             descriptionView.setText(fullInfo);
         }
 
-        closeButton.setOnClickListener(v -> dialog.dismiss());
+        closeButton.setOnClickListener(v -> {
+                if (webViewVideo != null) {
+                    webViewVideo.loadUrl("about:blank");
+                    webViewVideo.destroy();
+                }
+                dialog.dismiss();
+            });
         dialog.show();
     }
     private void updateHistoryDisplay() {

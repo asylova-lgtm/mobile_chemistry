@@ -129,6 +129,7 @@ public class DatabasesInitializer {
         r4.conditions = "Горение, 200-300°C";
         r4.products = "Сернистый газ (SO₂)";
         r4.descriptionReaction = "Сера сгорает в кислороде, образуя сернистый газ. Наблюдается синее пламя и резкий запах.";
+        r4.videoPath = "S+O";
         reactionDao.insert(r4);
 
         // 5. Азот + Кислород → Оксид азота
@@ -149,6 +150,7 @@ public class DatabasesInitializer {
         r6.conditions = "Нагревание до 500-600°C";
         r6.products = "Железная окалина (Fe₃O₄)";
         r6.descriptionReaction = "Железо сгорает в кислороде, образуя смесь оксидов железа.";
+        r6.videoPath = "Fe+O";
         reactionDao.insert(r6);
 
         // 7. Натрий + Кислород → Оксид натрия
@@ -159,6 +161,7 @@ public class DatabasesInitializer {
         r7.conditions = "Горение на воздухе";
         r7.products = "Оксид натрия (Na₂O)";
         r7.descriptionReaction = "Натрий сгорает на воздухе, образуя оксид натрия.";
+        r7.videoPath = "Na+O";
         reactionDao.insert(r7);
 
         // 8. Железо + Сера → Сульфид железа
@@ -169,6 +172,7 @@ public class DatabasesInitializer {
         r8.conditions = "Нагревание до 500-600°C";
         r8.products = "Сульфид железа (FeS)";
         r8.descriptionReaction = "При нагревании железо реагирует с серой, образуя сульфид железа — чёрное твёрдое вещество.";
+        r8.videoPath  ="Fe+S";
         reactionDao.insert(r8);
 
         Media imgGold = new Media();
@@ -199,12 +203,23 @@ public class DatabasesInitializer {
         imgSulfur.elementId = sulfurId; imgSulfur.type = "image"; imgSulfur.filePath = "sulfur";
         mediaDao.insert(imgSulfur);
 
-        Media modelGold = new Media();
-        modelGold.elementId = goldId;
-        modelGold.type = "model3d";
-        modelGold.filePath = "test_model";
-        mediaDao.insert(modelGold);
+        Media modelOxygen = new Media();
+        modelOxygen.elementId = oxygenId;
+        modelOxygen.type = "model3d";
+        modelOxygen.filePath = "oxygen";
+        mediaDao.insert(modelOxygen);
 
+        Media modelHydrogen = new Media();
+        modelHydrogen.elementId = hydrogenId;
+        modelHydrogen.type = "model3d";
+        modelHydrogen.filePath = "hydrogen";
+        mediaDao.insert(modelHydrogen);
+
+        Media modelNitrogen = new Media();
+        modelNitrogen.elementId = nitrogenId;
+        modelNitrogen.type = "model3d";
+        modelNitrogen.filePath = "nitrogen";
+        mediaDao.insert(modelNitrogen);
 
         ScanHistory history = new ScanHistory();
         history.elementId = goldId; history.scannedDate = Math.toIntExact(System.currentTimeMillis());

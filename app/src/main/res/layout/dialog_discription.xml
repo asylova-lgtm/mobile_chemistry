@@ -75,6 +75,15 @@
             android:background="#F0F0F0"
             android:visibility="gone" />
 
+        <!-- Для видео -->
+        <WebView
+            android:id="@+id/webViewVideo"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="16dp"
+            android:background="#F0F0F0"
+            android:visibility="gone" />
+
         <!-- Кнопка "На главный экран" -->
         <Button
             android:id="@+id/dialog_close"
